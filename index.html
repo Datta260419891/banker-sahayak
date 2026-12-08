@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- sec-hardening -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){}}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banker Sahayak - Daily loan desk reference for branch bankers</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#f0b429;--grn:#3fb950}
+body.light{--bg:#f5f6f8;--card:#ffffff;--line:#d0d7de;--txt:#1f2328;--mut:#57606a;--acc:#9a6700;--grn:#1a7f37}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:auto;padding:0 10px 40px}
+header{padding:16px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:21px;color:var(--acc)}
+.sub{color:var(--mut);font-size:12.5px}
+button,.pill{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;font-weight:600}
+.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.card h2{font-size:16px;padding:12px 12px 4px;color:var(--acc)}
+.tag{font-size:11px;color:var(--mut);padding:0 12px 8px;display:block}
+table.kv{width:100%;border-collapse:collapse;font-size:13.5px}
+table.kv td{padding:6px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.kv td:first-child{color:var(--mut);white-space:nowrap;width:96px}
+.src{display:block;padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--grn)}
+.src a{color:var(--grn)}
+.calc label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 2px}
+.calc input,.calc select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:15px}
+.out{margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:14px;display:none;white-space:pre-line}
+.out b{color:var(--acc)}
+footer{margin-top:26px;text-align:center;color:var(--mut);font-size:12px;line-height:1.8}
+footer a{color:var(--acc);text-decoration:none}
+.warn{color:#d29922}
+:root,html[data-theme],html[data-theme=dark],html[data-theme=light]{--bg:#fff!important;--card:#f5f5f7!important;--ink:#1d1d1f!important;--txt:#1d1d1f!important;--muted:#6e6e73!important;--mut:#6e6e73!important;--line:#e8e8ed!important;--accent:#0071e3!important;--acc:#0071e3!important;--accent-dark:#0066cc!important;--grn:#1d8a3a!important}
+/* Apple-style restyle (look only) */
+html,body{background:#fff!important;background-image:none!important;color:#1d1d1f!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+header,.top,.hdr,.head,nav.top,.bar,.topbar{background:rgba(255,255,255,.82)!important;color:#1d1d1f!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:none!important;border-bottom:1px solid #e8e8ed}
+header *,.hdr *{color:inherit}
+h1,h2,h3{color:#1d1d1f!important;letter-spacing:-.03em}
+[class*=card],[class*=tile],[class*=box],[class*=panel],[class*=item],[class*=stat],[class*=kpi],[class*=row]:not(.row){background:#f5f5f7!important;color:#1d1d1f!important;border:none!important;box-shadow:none!important;border-radius:20px!important}
+[class*=tile]::after,[class*=card]::after{display:none!important}
+button,.btn,[class*=chip],[class*=pill],[class*=tab]{border-radius:999px!important}
+button,.btn{background:#0071e3!important;color:#fff!important;border:none!important;font-weight:500!important}
+[class*=chip],[class*=pill],[class*=tab]{background:#f5f5f7!important;color:#1d1d1f!important;border:none!important}
+[class*=chip].on,[class*=chip].active,[class*=tab].on,[class*=tab].active,[class*=pill].on,[class*=pill].active{background:#1d1d1f!important;color:#fff!important}
+input,select,textarea{background:#f5f5f7!important;border:none!important;border-radius:12px!important;color:#1d1d1f!important}
+a{color:#0071e3}
+small,.sub,.muted,.meta,.note{color:#6e6e73!important}
+footer,#foot{background:rgba(255,255,255,.85)!important;color:#6e6e73!important;border-top:1px solid #e8e8ed}footer a,#foot a{color:#0071e3!important}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Banker Sahayak</h1><div class="sub">Daily loan-desk reference for branch bankers. Official sources only.</div></div>
+<button id="th">Light</button>
+</header>
+<input id="q" placeholder="Search scheme or keyword..." style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;margin-top:4px">
+<div class="note">Every figure below is from an official source (RBI, PIB, ministries, scheme guidelines) and shows its link and the date we checked it. If your bank's circular differs, your bank's circular wins. This is a reference tool, not sanction advice.</div>
+<div class="tabs"><button class="on" id="t1">Schemes</button><button id="t2">Calculators</button></div>
+<div id="schemes"></div>
+<div id="calcs" style="display:none"></div>
+<footer>
+All data from official public sources. Verified dates are shown on each card.<br>
+<a href="https://crackexam.co.in">Design and prepare by Crackexam.co.in</a>
+</footer>
+<script>
+const S=[
+{n:"PM MUDRA Yojana (detailed)",t:"Micro/small business loans: manufacturing, trading, services, allied agri (dairy, poultry, beekeeping); new or existing units",k:[["Tiers","Shishu: up to Rs.50,000 | Kishor: >Rs.50,000 to Rs.5L | Tarun: >Rs.5L to Rs.10L | Tarun Plus: >Rs.10L to Rs.20L (only if an earlier Tarun loan is fully repaid); Tarun Plus announced in Budget 2025-26"],["Who lends","Banks, NBFCs, MFIs; apply at a branch, or online via JanSamarth / Udyamimitra portals"],["Collateral","Nil - collateral-free and third-party-guarantee-free; CGFMU portfolio guarantee covers loans up to Rs.20 lakh"],["Interest","Set by the lending institution as per RBI guidelines; Mudra itself fixes no rate and gives no interest subsidy"],["Eligibility","Non-corporate, non-farm micro/small enterprise; SHGs with loans >Rs.10L up to Rs.20L also eligible; PMJDY overdraft of Rs.10,000 covered under Shishu"],["Documents","KYC, proof of business/activity, bank statement, quotation/project details for larger loans; exact checklist varies by lender - confirm with the branch"],["Guarantee fee","No separate fee charged to the borrower for the CGFMU guarantee"]],s:"Gazette S.O. 4658(E), 24.10.2024 (CGFMU) + PIB Budget 2025-26 + mudra.org.in",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241025423001.pdf"},
+{n:"Kisan Credit Card (KCC)",t:"Short-term crop + allied (animal husbandry, dairy, fisheries) loans",k:[["Limit","Rs.5 lakh under MISS (raised from Rs.3 lakh, Budget 2025-26)"],["Interest","7% on short-term agri loans; extra 3% prompt-repayment incentive = 4% effective"],["Collateral","Collateral-free up to Rs.2 lakh"],["Note","Rs.5L limit is a Budget announcement; apply per your bank's latest RBI/DFS circular"]],s:"PIB, 4 & 25 Feb 2025 (MoA&FW / MISS)",u:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2106230&lang=1&reg=3"},
+{n:"PM Vishwakarma",t:"18 traditional trades (carpenter, tailor, goldsmith, potter, barber etc.)",k:[["Limit","Tranche 1: Rs.1L (18 mo) after basic training; Tranche 2: Rs.2L (30 mo) after standard account + digital txn or advanced training"],["Interest","5% to borrower; GoI pays interest subvention up to 8%"],["Collateral","Nil; guarantee fee borne by GoI"],["Extras","Toolkit Rs.15,000; stipend Rs.500/day training; Re.1 per digital txn (max 100/month)"],["Eligibility","18+, in one of 18 trades; no similar govt credit-scheme loan in last 5 years; one member per family; not in govt service"]],s:"PIB / MoMSME scheme note, Sep 2025",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025916638501.pdf"},
+{n:"PMEGP",t:"New micro-enterprise (non-farm) with margin-money subsidy",k:[["Project cost","Max Rs.50L manufacturing / Rs.20L service (new unit)"],["Subsidy","General: 15% urban / 25% rural | Special (SC/ST/OBC/women/minority/ex-serviceman etc.): 25% urban / 35% rural"],["Own contribution","10% general, 5% special category; bank finances the balance"],["Eligibility","18+; VIII pass if project >Rs.10L (mfg) or >Rs.5L (service); NEW units only (no prior govt subsidy); no income ceiling"],["2nd loan","Upgradation of existing PMEGP/MUDRA unit: up to Rs.1Cr mfg / Rs.25L service, subsidy 15% (20% NER/hill)"]],s:"MSME PMEGP guidelines OM 07.12.2023 + msme.gov.in",u:"https://www.msme.gov.in/offerings/schemes-and-services/details/prime-minister-employment-generation-programme-and-other-credit-support-schemes-1-MDMzETMtQWa"},
+{n:"PM SVANidhi (restructured)",t:"Street vendors (ULBs, census towns, peri-urban)",k:[["Limit","Tranche 1: Rs.15,000 (12 mo) | Tranche 2: Rs.25,000 (18 mo) | Tranche 3: Rs.50,000 (36 mo); next tranche only after full repayment"],["Interest","7% p.a. interest subsidy, credited quarterly (only while account is Standard)"],["Collateral","Nil; margin nil; CGTMSE guarantee (no fee)"],["Extras","UPI-linked RuPay Credit Card (up to Rs.30,000) after 2nd tranche; digital cashback up to Rs.1,200"],["Window","Loans till 31 Mar 2030; subsidy claims by 31 Mar 2033"]],s:"MoHUA PM SVANidhi Loan Operational Guidelines + Lok Sabha answer 6.8.2026",u:"https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Loan+Operations+Guidelines.pdf&path=MiscFiles"},
+{n:"Stand-Up India",t:"SC/ST and women entrepreneurs, greenfield units",k:[["Limit","Rs.10L to Rs.1Cr (up to 85% of project cost); composite or term loan"],["Guarantee","85% cover; guarantee fee 0.50%"],["Margin","Up to 15%; borrower own contribution at least 10%"],["Rate/tenor","Lowest bank rate for the category, max MCLR+3%+tenor premium; repay up to 7 yrs, moratorium up to 18 mo"],["Eligibility","18+; SC/ST or woman; first-time (greenfield) venture; 51% stake if non-individual; not in default; mfg/services/trading/agri-allied"]],s:"PIB: Cabinet continuation to 31.03.2031, 11 Nov 2026 + Stand-Up India FAQ",u:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334979&lang=1&reg=3"},
+{n:"PM-Vidyalaxmi",t:"Education loans, merit admission to Quality HEIs (1,425 QHEIs)",k:[["Loan","Collateral-free, guarantor-free; no upper cap (per course cost); all income groups"],["Guarantee","75% Govt credit guarantee on loans up to Rs.7.5 lakh"],["Subvention","3% on loans up to Rs.10L during moratorium if family income up to Rs.8L (max 1 lakh students/yr); 100% (PM-USP CSIS) if income up to Rs.4.5L for technical/professional courses"],["Rate/tenor","Capped at bank EBLR + 0.5%; repay up to 15 yrs after course + 1 yr moratorium"],["Note","Not for management/NRI quota; no double benefit with other scholarships/subventions"]],s:"PM-Vidyalaxmi guidelines (DoHE) + PIB note 29 Jul 2026",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026729936401.pdf"},
+{n:"PMAY-Urban 2.0 - Interest Subsidy (ISS)",t:"Urban home loan subsidy, EWS/LIG/MIG",k:[["Eligibility","Family income up to Rs.9L; no pucca house anywhere in India"],["Loan/property","Loan up to Rs.25L for property up to Rs.35L; carpet area up to 120 sqm"],["Subsidy","4% on first Rs.8L of loan, tenure up to 12 yrs; max Rs.1.80 lakh, in 5 yearly instalments (loan must be active, >50% principal outstanding)"],["Window","Loans sanctioned/disbursed on or after 01.09.2024; demand via pmay-urban.gov.in"]],s:"pmaymis.gov.in ISS page + PIB 24 Jul 2025",u:"https://pmaymis.gov.in/PMAYMIS2_2024/PmayISS.aspx"},
+{n:"PM Surya Ghar (rooftop solar)",t:"Residential rooftop solar loan + CFA subsidy",k:[["Loan","Collateral-free up to Rs.2 lakh from nationalized banks at repo + 0.50% (about 5.75% now), tenure 10 yrs"],["Subsidy (CFA)","60% of benchmark cost for first 2 kW + 40% for the 3rd kW (nil beyond 3 kW); published cap Rs.78,000"],["Route","National Portal pmsuryaghar.gov.in; loan products via JanSamarth integration; CFA goes to loan account first"]],s:"PMSG:MBY guidelines + Lok Sabha answer 12.8.2026",u:"https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4119_SH0LqK.pdf"},
+{n:"PMFME",t:"Food processing units (MoFPI)",k:[["Subsidy","35% credit-linked capital subsidy, max Rs.10 lakh per unit (plant & machinery + technical civil work; civil work max 30% of project cost; excludes land/shed rent)"],["SHG","Seed capital Rs.40,000 per SHG member"],["Common infra","35% credit-linked subsidy, max Rs.3 crore"],["Note","Beneficiary contribution + bank finance for credit-linked component required"]],s:"PMFME scheme guidelines (mofpi.gov.in)",u:"https://pmfme.mofpi.gov.in/"},
+{n:"Agri Infrastructure Fund (AIF)",t:"Warehouses, cold storage, grading, processing - post-harvest infra",k:[["Subvention","3% p.a. on loans up to Rs.2 crore per project/location, max 7 years; loan can be higher but subvention capped at Rs.2Cr"],["Guarantee","CGTMSE cover for loans up to Rs.2 crore, fee paid by Govt"],["Moratorium","6 months to 2 years"],["Eligibility","Farmers, FPOs, PACS, SHGs, APMCs, entrepreneurs etc.; up to 25 projects per beneficiary (different locations)"],["Window","Scheme 2020-21 to 2032-33; disbursement window reported extended to 31 Mar 2027 (news report, 25 Oct 2026 - confirm on agriinfra.dac.gov.in before quoting)"]],s:"agriinfra.dac.gov.in + PIB + Mint report 25.10.2026",u:"https://agriinfra.dac.gov.in/"},
+{n:"CGTMSE guarantee (MSE loans)",t:"Credit guarantee so MSEs get collateral-free loans",k:[["Cover","Guarantee for eligible MSE credit facilities up to Rs.10 crore per borrower (ceiling raised from Rs.5 crore w.e.f. 01.04.2025)"],["Fee (AGF)","Up to Rs.10L: 0.37% | Rs.10-50L: 0.55% | Rs.50L-1Cr: 0.60% | Rs.1-2Cr: 0.85% per year; higher slabs per cgtmse.in"],["Use","Lender applies to CGTMSE; borrower gets credit without collateral and/or third-party guarantee"],["Eligibility","New and existing micro and small enterprises (manufacturing and services); not for agriculture/self-help groups/training institutions"]],s:"cgtmse.in fee structure and ceiling pages",u:"https://www.cgtmse.in/"},
+{n:"DAY-NRLM (women SHG loans)",t:"Bank linkage for rural women Self-Help Groups",k:[["Loan","SHG cash-credit / term loans per bank norms after SHG grading and credit history"],["Interest","Interest subvention covers lending rate minus 7% on credit up to Rs.3 lakh per woman SHG member (effective 7%)"],["Prompt repayment","Extra 3% subvention for prompt-paying SHGs in notified (Category-1) districts - effective 4%"],["Note","District category lists differ; apply per your bank's latest NRLM/ISS circular"]],s:"DAY-NRLM Master Circular (MoRD, 2025) + shgsewb.gov.in",u:"https://cdnbbsr.s3waas.gov.in/s388729221faddd3e8a8513c60720e62c1/uploads/2025/03/202503121365576193.pdf"},
+{n:"Jan Suraksha trio (PMSBY / PMJJBY / APY)",t:"Insurance and pension through bank accounts",k:[["PMSBY","Accident insurance: Rs.20 per year auto-debit; Rs.2 lakh on death or permanent total disability (Rs.1 lakh partial); risk year 1 June to 31 May; age 18-70"],["PMJJBY","Life insurance: Rs.436 per year; Rs.2 lakh on death due to any cause; age 18-50; savings account holders"],["APY","Guaranteed pension Rs.1,000-5,000 per month from age 60; entry age 18-40; income-tax payers cannot join (from 01.10.2022)"]],s:"financialservices.gov.in (DFS) official scheme pages",u:"https://financialservices.gov.in/pradhan-mantri-suraksha-bima-yojana-pmsby"},
+{n:"Gold loan (RBI rules, 2025)",t:"Lending against gold/silver jewellery, ornaments, coins",k:[["LTV (consumption loans)","Up to Rs.2.5L: max 85% | Rs.2.5-5L: max 80% | Above Rs.5L: max 75%"],["Bullet repayment","Consumption bullet loans capped at 12 months tenor; renewal only after accrued interest paid"],["Scope","All lenders (banks, NBFCs, co-op banks); covers consumption + income-generation loans on gold/silver collateral"],["Note","Valuation, purity standards and LTV-breach action must be in the lender's credit policy"]],s:"RBI (Lending Against Gold and Silver Collateral) Directions 2025, updated 29.9.2025",u:"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx"}
+];
+document.getElementById('schemes').innerHTML=S.map(c=>`<div class="card"><h2>${c.n}</h2><span class="tag">${c.t}</span><table class="kv">${c.k.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><span class="src">Source: <a href="${c.u}">${c.s}</a> · Verified 26 Nov 2026</span></div>`).join('');
+document.getElementById('calcs').innerHTML=`
+<div class="card calc"><h2>EMI calculator</h2>
+<label>Loan amount (Rs.)</label><input id="eP" type="number" value="500000">
+<label>Annual interest (%)</label><input id="eR" type="number" step="0.01" value="9.5">
+<label>Tenure (months)</label><input id="eN" type="number" value="60">
+<div style="margin:10px 0"><button onclick="emi()">Calculate</button></div><div class="out" id="eO"></div></div>
+<div class="card calc"><h2>Gold loan per gram</h2>
+<label>IBJA 999 gold rate (Rs. per 10 g) - check ibjarates.com</label><input id="gR" type="number" value="121310">
+<label>Purity</label><select id="gP"><option value="1">24K (999)</option><option value="0.916" selected>22K (916)</option><option value="0.75">18K (750)</option></select>
+<label>Gold weight (grams)</label><input id="gW" type="number" value="20">
+<div style="margin:10px 0"><button onclick="gold()">Calculate</button></div><div class="out" id="gO"></div>
+<span class="src">LTV tiers per RBI Directions 2025: 85% up to Rs.2.5L, 80% to Rs.5L, 75% above. Bank's own rate/valuation may differ.</span></div>
+<div class="card calc"><h2>KCC crop loan limit</h2>
+<label>Scale of finance (Rs. per acre, from your district SLBC book)</label><input id="kS" type="number" placeholder="e.g. 45000">
+<label>Area (acres)</label><input id="kA" type="number" step="0.1" value="2">
+<div style="margin:10px 0"><button onclick="kcc()">Calculate</button></div><div class="out" id="kO"></div>
+<span class="src">Enter the SoF from your SLBC's current scale-of-finance book; nothing is hardcoded.</span></div>`;
+function show(o,t){o.style.display='block';o.innerHTML=t}
+function emi(){const P=+eP.value,r=+eR.value/1200,n=+eN.value;if(!P||!n)return;const E=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;show(eO,`EMI: <b>Rs.${E.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}</b>\nTotal interest: Rs.${(E*n-P).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}\nTotal payment: Rs.${(E*n).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}`)}
+function gold(){const v=+gR.value/10*(+gP.value),w=+gW.value;const per=lt=>v*lt;show(gO,`Value per gram: <b>Rs.${v.toFixed(0)}</b>\nMax loan per gram: Rs.${per(.85).toFixed(0)} (if loan up to Rs.2.5L) | Rs.${per(.8).toFixed(0)} (up to Rs.5L) | Rs.${per(.75).toFixed(0)} (above Rs.5L)\nFor ${w||0} g: value Rs.${(v*w||0).toFixed(0)}; max loan Rs.${(v*w*(v*w<=250000?.85:v*w<=500000?.8:.75)||0).toFixed(0)}`)}
+function kcc(){const s=+kS.value,a=+kA.value;if(!s||!a)return show(kO,'Enter scale of finance and area.');show(kO,`Indicative crop loan limit: <b>Rs.${(s*a).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}</b> (SoF x area). Add post-harvest/consumption components only per your bank's KCC circular.`)}
+document.getElementById('t1').onclick=()=>{t1.className='on';t2.className='';schemes.style.display='';calcs.style.display='none'};
+document.getElementById('t2').onclick=()=>{t2.className='on';t1.className='';calcs.style.display='';schemes.style.display='none'};
+document.getElementById('q').oninput=()=>{const v=q.value.toLowerCase();document.querySelectorAll('#schemes .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v)?'':'none')};
+document.getElementById('th').onclick=()=>{document.body.classList.toggle('light');th.textContent=document.body.classList.contains('light')?'Dark':'Light'};
+</script>
+<script>
+(function(){
+var P={
+up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+pie:'<path d="M12 3v9h9"/><path d="M12 3a9 9 0 109 9"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
+music:'<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+text:'<path d="M5 6h14M12 6v13M9 19h6"/>',
+link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 10M8 16L20 6"/>',
+folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+code:'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+camera:'<path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+dl:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+ul:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+thermo:'<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/>',
+gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1"/><path d="M12 9v12M12 9c-3 0-4-4-1-4 2 0 1 4 1 4zM12 9c3 0 4-4 1-4-2 0-1 4-1 4z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+pct:'<path d="M19 5L5 19"/><circle cx="7" cy="7.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+refresh:'<path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/>',
+money:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M9 8c4 0 4 5 0 5l5 4"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+play:'<path d="M7 4l13 8-13 8z"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
+box:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',
+book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>',
+bld:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+face:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 008 0M9 9.5h.01M15 9.5h.01"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',
+flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 1 1 2 2 3-3z"/>',
+cart:'<path d="M3 4h3l2 12h11l2-8H7"/><path d="M10 20h.01M17 20h.01"/>',
+fork:'<path d="M7 3v8a2 2 0 004 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/>',
+car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M7 13h.01M17 13h.01"/>',
+plane:'<path d="M3 13l8-2-3-8 2-1 6 8 5-1 1 2-5 2-1 5-2 1-2-6-5 1z"/>',
+trophy:'<path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 14v4M8 20h8"/>',
+cloud:'<path d="M7 18a4 4 0 010-8 5 5 0 019.5-1A4.5 4.5 0 0116.5 18z"/>',
+wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>',
+scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>',
+ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+dot:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+hand:'<path d="M8 12V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7a6 6 0 01-6 6h-1a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.5-1.5L8 14"/>'
+};
+var G={
+up:'📈💹🚀⬆↗⤴🔝',down:'📉⬇↘⤵',bars:'📊🎚🎛📶🔊🎙📻📡🥁🎤🎶🎼🎧',pie:'🥧🍕🍰🎂',
+bank:'🏦🏛🏧🏤🏢🏙🏗🏘🏠🏡🏪',calc:'🧮🔢🔟🟰➗🆗🔣🔡🔠🔤🈁',
+doc:'📄📑📃📜📰🗞📝📋📇🧾🗒🗂📂📁🗃🗄📘📗📕📙📓📒📔📚🖹',image:'🖼🌅🌄🌇🌆🌃🌉🏞🌁📸📷🤳',
+music:'🎵🎸🎹🎺🎻🎷🪘',video:'🎬🎞📹🎥📺📽🎦',text:'🅰🆎🔤✍🖋🖊✒🅱',link:'🔗🖇⛓📎',
+lock:'🔒🔏🔐🔓',key:'🔑🗝',cal:'📅📆🗓',clock:'⏰⏱⏲🕐🕓🕰⏳⌛🕒🕑🕔🕕🕖🕗🕘🕙🕚🕛⌚',
+ruler:'📐📏🪜',globe:'🌐🌍🌎🌏🇮🇳🏳🚩🏴🏁',tag:'🏷🔖🆔🪪📛',cut:'✂🗜🔪🪚',
+folder:'📤📥📦🗳',code:'⌨🖥💻👾🕸🧑‍💻🧑💾💽💿📀🖨🖱🖵🆘{}🧬',
+heart:'❤🧡💛💚💙💜🖤🤍🤎💔💕💞💓💗💖💘💝💟❣🩶🫁🩹💊💉🩸',
+search:'🔍🔎🕵🔬🔭',home:'🏠',star:'⭐🌟✨💫🎖🏅🥇🥈🥉',mail:'📧✉📨📩💌📮',
+phone:'📱📲📞☎📟📠📵',camera:'📷',mic:'🎤',dl:'⬇📥',ul:'📤',gear:'⚙🛠🔧🔩🔌🪛🧰🔋🧲',trash:'🗑🧹🧼🧽🚫🧴🧺',
+pen:'✏📌🖌🖍🎨',grid:'🟦🟪🟫⬜⬛🔳🔲🔘🧱🪟🟥🟧🟨🟩🀄▪▫',bolt:'⚡',drop:'💧🌊🫧💦☔🚰',thermo:'🌡',gift:'🎁🎉🎊🎈🎀',
+user:'👤🧑👥👧👴🧓🙋🙅🤝👨👩',map:'🗺📍🧭',shield:'🛡🥷🕶🙈',pct:'％%🏷',plus:'➕➕',minus:'➖',
+swap:'🔁🔀🔂↩↪🔃↔↕➡⬅',refresh:'🔄♻↻',money:'💰💵💸💳💲💱🪙💎💯🧾',check:'✅✔☑',x:'❌❎✖❗⭕⚪⚫',info:'ℹ❓❔?🤔',alert:'⚠❗🚨',
+play:'▶⏯⏩⏭',dice:'🎲🎰🃏🎱🧩♠♣♥♦🎮🕹',box:'🧊📦🧱',book:'📖🎓📚',bld:'🏢',
+face:'🙃😀😃😄😁😆😅😂🤣😊😇🙂😉😌😍🥰😘😋😜🤪🤨😐😑😶🙄😏🤤😪😷🤒🤕🤢🥴😵🤯🥳😎🤓😕😟🙁😮😯😲😳🥺😦😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬💀🤡🫠😴',
+sun:'☀🌤⛅🌅🌈🌗🌓🌑🌕',moon:'🌙🌛',leaf:'🌿🌴🌳🍀☘🌱🌲',flame:'🔥',cart:'🛒🛍',fork:'🍳🍽🥗🍅🍏🍎🍔🍟🌭🥪🌮☕🍵🧂🥧🍽',
+car:'🚗🚕🚙🚌🚎🚓🚑🚚🛵🏍🚲⛽',plane:'✈🛫🛬🚁🛸',trophy:'🏆🥇',cloud:'☁🌫☂⛈❄',wifi:'📶',scan:'🪞',ball:'⚽🏀🏈⚾🎾🏐🎡🎯',
+eye:'👁👀',hand:'✌🤞👍👎👏🙏✋🤚👋💪🤌🖖👌🤟🤘👈👉👆👇☝✊👊🙌🤲',arrow:'➡',dot:'🟢🔴🔵🟡⚪'
+};
+var M={};Object.keys(G).forEach(function(k){Array.from(G[k]).forEach(function(ch){if(!M[ch])M[ch]=k})});
+var RX=/(?:\p{Extended_Pictographic}[\uFE0F\u200D\u20E3]*(?:\u200D\p{Extended_Pictographic}[\uFE0F]*)*|\p{Regional_Indicator}{2}|[\u2B1B\u2B1C\u2B50\u23F0-\u23F3\u231A\u231B]|[#*0-9]\uFE0F?\u20E3)/gu;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,TITLE:1,CODE:1,PRE:1};
+function svg(k){return '<svg class="aic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.dot)+'</svg>'}
+function glyph(em){var b=em.replace(/[\uFE0F\u200D\u20E3]/g,'');var f=Array.from(b)[0];return M[f]||M[b]||'dot'}
+function ok(n){var e=n.parentNode;while(e&&e.nodeType===1){if(SKIP[e.tagName]||e.id==='pagebox'||e.classList&&e.classList.contains('noicon')||e.isContentEditable)return false;e=e.parentNode}return true}
+function conv(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode()){if(n.nodeValue&&/[^\x00-\u2000]/.test(n.nodeValue))a.push(n)}
+a.forEach(function(n){var t=n.nodeValue;RX.lastIndex=0;if(!RX.test(t)||!ok(n))return;RX.lastIndex=0;var s=t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});
+var h=s.replace(RX,function(m){if(/^[\u00A9\u00AE\u2122]/.test(m))return m;if(/^[#*0-9]/.test(m))return m;return svg(glyph(m))});if(h===s)return;var sp=document.createElement('span');sp.className='aicw';sp.innerHTML=h;n.parentNode.replaceChild(sp,n)})}
+var st=document.createElement('style');st.textContent='.aic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.aicw{display:contents}.aicw .aic+*{}';document.head.appendChild(st);
+var q=false;function run(){q=false;try{conv(document.body)}catch(e){}}
+function sched(){if(!q){q=true;(window.requestAnimationFrame||setTimeout)(run)}}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData'||m.addedNodes.length){sched();break}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(document.readyState!=='loading')sched();else document.addEventListener('DOMContentLoaded',sched);
+})();
+
+</script>
+</body>
+</html>
